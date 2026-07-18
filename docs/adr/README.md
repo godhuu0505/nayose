@@ -8,7 +8,8 @@ ADR に起こしてから進める（[AGENTS.md](../../AGENTS.md) のルール�
 
 | # | タイトル | ステータス | 日付 |
 |---|---|---|---|
-| [0001](0001-development-harness.md) | 開発ハーネス（CI/CD・Lint・テスト・セキュリティ検査）の導入 | Accepted | 2026-07-18 |
+| [0001](0001-development-harness.md) | 開発ハーネス（CI/CD・Lint・テスト・セキュリティ検査）の導入 | Accepted（CodeQL の部分は 0002 が置き換え） | 2026-07-18 |
+| [0002](0002-codeql-default-setup.md) | CodeQL を Default setup に寄せ、advanced ワークフローを廃止する | Accepted | 2026-07-18 |
 
 > 恒久的な仕様は[技術設計書](../vendorguard-design.md)へ、判断の記録は ADR へ。
 > 両者が食い違ったら技術設計書を一次情報とし、ADR は「なぜそうなったか」の履歴として読む。

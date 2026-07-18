@@ -1,6 +1,6 @@
 # ADR-0001: 開発ハーネス（CI/CD・Lint・テスト・セキュリティ検査）の導入
 
-- ステータス: Accepted
+- ステータス: Accepted（**CodeQL に関する決定は [ADR-0002](0002-codeql-default-setup.md) が置き換え**)
 - 日付: 2026-07-18
 - 関連: [技術設計書](../vendorguard-design.md)（§6 リポジトリ構成 / §11 セキュリティ）/
   [実行計画書](../vendorguard-execution-plan.md)（§7 提出チェックリスト）/
