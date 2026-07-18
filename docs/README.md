@@ -1,19 +1,19 @@
-# ドキュメント一覧
+# Documentation index
 
-nayose の開発ドキュメントです。まず [workflow.md](workflow.md) を読み、必要に応じて各ツールの詳細へ進んでください。
+Development docs for nayose. Read [workflow.md](workflow.md) first, then dive into each tool's details as needed.
 
-| ドキュメント | 内容 |
+| Document | Contents |
 | --- | --- |
-| [workflow.md](workflow.md) | **まずここ。** 3ツールを組み合わせた開発ワークフロー |
-| [grill-me.md](grill-me.md) | 要件を尋問で炙り出す Agent Skill |
-| [cc-sdd.md](cc-sdd.md) | スペック駆動開発ハーネス（要件→設計→タスク） |
-| [claude-code.md](claude-code.md) | 土台となる AI コーディングエージェント |
-| [../CLAUDE.md](../CLAUDE.md) | Claude Code 向けプロジェクトメモリ |
+| [workflow.md](workflow.md) | **Start here.** The development workflow combining the three tools |
+| [grill-me.md](grill-me.md) | The Agent Skill that interrogates requirements out of you |
+| [cc-sdd.md](cc-sdd.md) | Spec-driven development harness (requirements → design → tasks) |
+| [cortex-code.md](cortex-code.md) | The foundation AI coding agent (Cortex Code / CoCo) |
+| [../AGENTS.md](../AGENTS.md) | Project memory for Cortex Code |
 
-## 全体像
+## Big picture
 
 ```
-grill-me（何を）→ cc-sdd（どう作る仕様）→ Claude Code（実装）
+grill-me (what) → cc-sdd (the how-to-build spec) → Cortex Code (implementation)
 ```
 
-各段でヒトがレビューして承認し、次へ進みます。詳細は [workflow.md](workflow.md) を参照。
+At each stage a human reviews and approves before moving on. See [workflow.md](workflow.md) for details.

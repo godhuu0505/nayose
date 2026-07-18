@@ -1,95 +1,97 @@
 # cc-sdd
 
-**Spec-Driven Development（スペック駆動開発）** を Claude Code などのエージェントに持ち込む、最小構成のハーネス（npm パッケージ）。承認済みの仕様を「長時間まわる自律実装」に変えることを目指しています。Kiro 互換の仕様フォーマットを採用します。
+A minimal harness (npm package) that brings **Spec-Driven Development** to agents like Claude Code. It aims to turn approved specs into "long-running autonomous implementation." It uses a Kiro-compatible spec format.
 
-- リポジトリ（本家）: https://github.com/gotalab/cc-sdd
+- Repository (upstream): https://github.com/gotalab/cc-sdd
 - npm: https://www.npmjs.com/package/cc-sdd
 
-> ⚠️ cc-sdd はコミュニティ製ツールで、複数のフォークが存在します。本ドキュメントは本家 `gotalab/cc-sdd`（v3 系, Agent Skills 方式）を基準にしています。導入前に最新の README を確認してください。
+> ⚠️ cc-sdd is a community tool with several forks. This document is based on upstream `gotalab/cc-sdd` (v3 line, Agent Skills approach). Check the latest README before adopting.
+>
+> ⚠️ **Cortex Code (CoCo) is not among the officially supported agents** (as of v3: Claude Code / Codex 〈stable〉, Cursor / Copilot / Windsurf / OpenCode / Gemini CLI / Antigravity 〈beta〉). That said, the `.claude/skills/` (`/kiro-*`) that cc-sdd generates for Claude Code may be picked up by CoCo, which reads the `.claude/` convention (verify). If they aren't recognized, switch to **running the spec documents in `.kiro/specs/` (requirements / design / tasks) by hand**. The spec format itself is agent-agnostic, so this manual operation doesn't diminish the value of SDD.
 
-## なぜ使うのか
+## Why use it
 
-「ざっくり指示 → いきなり実装」だと、AI は自信満々に**間違ったもの**を作り込みます。cc-sdd は実装の前に
+With "rough instruction → straight to implementation," the AI will confidently build **the wrong thing**. Before implementing, cc-sdd
 
 ```
-要件（何を）→ 設計（どう）→ タスク（手順）
+requirements (what) → design (how) → tasks (steps)
 ```
 
-を**ドキュメントとして残し**、各段でヒトのレビューを挟むことで、この事故を防ぎます。仕様ファイルが「唯一の正」になり、エージェントが迷子になりません。
+**leaves these as documents** and inserts a human review at each stage, preventing that accident. The spec files become the "single source of truth" so the agent doesn't get lost.
 
-## インストール
+## Install
 
-このリポジトリのルートで実行します（日本語で生成する例）。
+Run at the root of this repository (example generating in English).
 
 ```bash
-# Claude Code 向け・日本語
-npx cc-sdd@latest --lang ja
+# For Claude Code, in English
+npx cc-sdd@latest --lang en
 
-# 他エージェント例
-npx cc-sdd@latest --codex-skills --lang ja
+# Other agents, for example
+npx cc-sdd@latest --codex-skills --lang en
 npx cc-sdd@latest --cursor-skills --lang zh-TW
 ```
 
-対応エージェント（v3 時点）: Claude Code / Codex（安定）、Cursor / GitHub Copilot / Windsurf / OpenCode / Gemini CLI / Antigravity（beta）。対応言語は日本語・英語・中国語ほか多数。
+Supported agents (as of v3): Claude Code / Codex (stable), Cursor / GitHub Copilot / Windsurf / OpenCode / Gemini CLI / Antigravity (beta). Supported languages: English, Japanese, Chinese, and many more.
 
-## 生成されるもの（ファイル構成）
+## What gets generated (file layout)
 
 ```
 .kiro/
-├── specs/       … 機能ごとの仕様（requirements / design / tasks）
-├── steering/    … プロジェクトの常設ガイダンス（後述）
+├── specs/       … per-feature specs (requirements / design / tasks)
+├── steering/    … standing project guidance (below)
 └── settings/
-    ├── templates/  … ドキュメントの雛形
-    └── rules/      … 生成ルール
-.claude/skills/  … Claude Code 用スキル（/kiro-* コマンド）
+    ├── templates/  … document templates
+    └── rules/      … generation rules
+.claude/skills/  … Claude Code skills (/kiro-* commands). CoCo may reuse them since it reads the .claude/ convention (verify)
 ```
 
-## スラッシュコマンド（スキル）
+## Slash commands (skills)
 
-| コマンド | 役割 |
+| Command | Role |
 | --- | --- |
-| `/kiro-discovery` | 新規作業の入口。ざっくり要望を受け、brief / roadmap に整理 |
-| `/kiro-spec-init` | 新しい仕様の器を作る |
-| `/kiro-spec-requirements` | **EARS 形式**の要件（受け入れ基準つき）を生成 |
-| `/kiro-spec-design` | アーキテクチャ・Mermaid 図・ファイル構成計画 |
-| `/kiro-spec-tasks` | 実装タスクへ分解（依存・境界の注記つき） |
-| `/kiro-impl` | 承認済みタスクを自律実装（TDD: RED→GREEN、タスク毎にレビュー） |
-| `/kiro-steering` | steering（プロジェクトメモリ）の作成・更新 |
-| `/kiro-validate-gap` | 仕様の抜け漏れ検証 |
+| `/kiro-discovery` | Entry point for new work. Takes a rough request and organizes it into a brief / roadmap |
+| `/kiro-spec-init` | Creates the container for a new spec |
+| `/kiro-spec-requirements` | Generates **EARS-format** requirements (with acceptance criteria) |
+| `/kiro-spec-design` | Architecture, Mermaid diagrams, file-layout plan |
+| `/kiro-spec-tasks` | Breaks down into implementation tasks (with dependency / boundary notes) |
+| `/kiro-impl` | Autonomously implements approved tasks (TDD: RED→GREEN, review per task) |
+| `/kiro-steering` | Creates/updates steering (project memory) |
+| `/kiro-validate-gap` | Verifies gaps and omissions in the spec |
 
-> コマンド名はバージョンで変わります（旧: `/kiro:spec-init` のようなコロン区切り）。導入後は `/help` で実際に入ったコマンドを確認してください。
+> Command names change by version (older form: colon-separated like `/kiro:spec-init`). After adopting, check which commands actually landed with `/help`.
 
-## 標準ワークフロー
-
-```
-/kiro-discovery      アイデアを brief に整理
-      │  ← ヒトが確認・承認
-/kiro-spec-requirements   EARS で「何を」
-      │  ← ヒトが確認・承認
-/kiro-spec-design         「どう作る」を設計
-      │  ← ヒトが確認・承認
-/kiro-spec-tasks          手順に分解
-      │  ← ヒトが確認・承認
-/kiro-impl                タスク単位で実装
-```
-
-各段の **承認ゲート**が肝です。前段が固まる前に次へ進めないことで、手戻りを防ぎます。
-
-## EARS 形式とは
-
-要件を曖昧さなく書くための記法。「〜のとき、システムは〜しなければならない」の型に落とします。
+## Standard workflow
 
 ```
-WHEN 入力レコードに正規化前の氏名が含まれるとき、
-THE SYSTEM SHALL 全角/半角・旧字体を正規化してから照合キーを生成する。
+/kiro-discovery      organize the idea into a brief
+      │  ← human checks & approves
+/kiro-spec-requirements   "what" in EARS
+      │  ← human checks & approves
+/kiro-spec-design         design "how to build"
+      │  ← human checks & approves
+/kiro-spec-tasks          break into steps
+      │  ← human checks & approves
+/kiro-impl                implement task by task
 ```
 
-nayose のような**名寄せロジック**は判定条件が命なので、EARS で受け入れ基準を先に固めると効果が大きい領域です。
+The **approval gate** at each stage is the crux. Not letting the next stage start before the previous one is locked prevents rework.
 
-## steering（プロジェクトメモリ）
+## What is EARS format
 
-`.kiro/steering/` に置く常設ガイダンス。プロジェクトの範囲・技術スタック・命名規約などを書いておくと、セッションをまたいでも文脈を再説明せずに済みます。Claude Code の [CLAUDE.md](../CLAUDE.md) と役割が近く、併用します。
+A notation for writing requirements without ambiguity. It fits them into the pattern "when …, the system shall …".
 
-## nayose での使いどころ
+```
+WHEN an input record contains an un-normalized name,
+THE SYSTEM SHALL normalize full-/half-width and old kanji forms before generating the match key.
+```
 
-grill-me で意図を固めた後、その結論を入力に `/kiro-spec-requirements` 以降へ流し込むのが基本形です。連携は [workflow.md](workflow.md) を参照。
+Matching logic like nayose's lives and dies by its decision conditions, so locking down acceptance criteria in EARS first pays off greatly in this domain.
+
+## steering (project memory)
+
+Standing guidance placed under `.kiro/steering/`. Writing down the project's scope, tech stack, naming conventions, and so on means you don't have to re-explain context across sessions. It plays a role close to Cortex Code's [AGENTS.md](../AGENTS.md), and the two are used together.
+
+## Where it fits in nayose
+
+The basic shape is: after pinning down intent with grill-me, feed that conclusion in as input to `/kiro-spec-requirements` and onward. For the integration, see [workflow.md](workflow.md).

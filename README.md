@@ -1,57 +1,59 @@
 # nayose
 
-名寄せ（レコードリンケージ / 名寄せ・重複統合）を扱うプロジェクトです。
+A project for record linkage / deduplication ("名寄せ" — matching and merging duplicate records).
 
-このリポジトリでは、実装を書き始める前に「何を作るか」を固める **スペック駆動開発（Spec-Driven Development, SDD）** を採用します。中心となるのは次の3つのツール／手法です。
+In this repository we adopt **Spec-Driven Development (SDD)** — nailing down "what to build" before writing implementation code. Three tools/practices are at the center.
 
-| ツール | 役割 | ひとことで言うと |
+| Tool | Role | In one line |
 | --- | --- | --- |
-| **Claude Code** | AI コーディングエージェント | 実際に読んで・書いて・直す本体 |
-| **cc-sdd** | スペック駆動開発ハーネス | 要件 → 設計 → タスク → 実装を型にはめる |
-| **grill-me** | 要件深掘りスキル | 作り始める前に「本当に欲しいもの」を尋問して炙り出す |
+| **Cortex Code (CoCo)** | AI coding agent | The engine that actually reads, writes, and fixes code |
+| **cc-sdd** | Spec-driven development harness | Forces requirements → design → tasks → implementation into a mold |
+| **grill-me** | Requirements-deep-dive skill | Interrogates you to surface what you *really* want before building |
 
-これらは競合ではなく、**1本のワークフロー**としてつながります。
+These are not competitors — they connect as a **single workflow**.
 
 ```
-アイデア / ざっくり要望
+Idea / rough request
    │
-   ▼  grill-me       … 質問攻めで意図・制約・前提を確定
+   ▼  grill-me         … pin down intent, constraints, assumptions via interrogation
    │
-   ▼  cc-sdd         … requirements → design → tasks に構造化
+   ▼  cc-sdd           … structure into requirements → design → tasks
    │
-   ▼  Claude Code    … タスク単位で実装・レビュー・デバッグ
+   ▼  Cortex Code      … implement, review, and debug task by task
    │
-   ▼  動くコード
+   ▼  Working code
 ```
 
-> 💡 AI コーディングで一番高くつく失敗はバグではなく「間違ったものを、きれいに作り込んでしまう」こと。上流でズレを潰すのがこのワークフローの狙いです。
+> 💡 The most expensive failure in AI coding isn't a bug — it's "building the wrong thing, cleanly." This workflow aims to kill misalignment upstream.
 
-## ドキュメント
+> ⚠️ grill-me / cc-sdd do not officially target Cortex Code (they were built for Claude Code and others). CoCo can read the `.claude/` conventions so they may be reusable, but if they don't work, **run the procedure (grill → spec → implement) by hand.** See [docs/cortex-code.md](docs/cortex-code.md) and [docs/workflow.md](docs/workflow.md).
 
-- [docs/workflow.md](docs/workflow.md) — 3つを組み合わせた nayose の開発ワークフロー（まずここ）
-- [docs/grill-me.md](docs/grill-me.md) — grill-me：要件を尋問で炙り出すスキル
-- [docs/cc-sdd.md](docs/cc-sdd.md) — cc-sdd：スペック駆動開発ハーネス
-- [docs/claude-code.md](docs/claude-code.md) — Claude Code：AI コーディングエージェント
-- [CLAUDE.md](CLAUDE.md) — Claude Code 向けプロジェクトメモリ（エージェントが最初に読む）
+## Documentation
 
-## クイックスタート
+- [docs/workflow.md](docs/workflow.md) — nayose's development workflow combining the three (start here)
+- [docs/grill-me.md](docs/grill-me.md) — grill-me: the skill that interrogates requirements out of you
+- [docs/cc-sdd.md](docs/cc-sdd.md) — cc-sdd: the spec-driven development harness
+- [docs/cortex-code.md](docs/cortex-code.md) — Cortex Code (CoCo): the AI coding agent
+- [AGENTS.md](AGENTS.md) — project memory for Cortex Code (the first thing the agent reads)
+
+## Quick start
 
 ```bash
-# 1. Claude Code を用意（未導入なら）
-npm install -g @anthropic-ai/claude-code
+# 1. Get Cortex Code (CoCo) if you don't have it. Requires a Snowflake account (free trial available)
+curl -LsS https://ai.snowflake.com/static/cc-scripts/install.sh | sh
 
-# 2. スペック駆動の足回り（cc-sdd）をこのリポジトリに導入
-npx cc-sdd@latest --lang ja
+# 2. Add the spec-driven scaffolding (cc-sdd) to this repo
+npx cc-sdd@latest --lang en
 
-# 3. 要件深掘りスキル（grill-me）を導入
+# 3. Add the requirements-deep-dive skill (grill-me)
 npx skills@latest add satya-janghu/agent-skills/skills/grill-me
 
-# 4. Claude Code を起動
-claude
+# 4. Launch Cortex Code (first run walks you through the Snowflake connection)
+cortex
 ```
 
-起動後の流れは [docs/workflow.md](docs/workflow.md) を参照してください。
+For the flow after launch, see [docs/workflow.md](docs/workflow.md).
 
-## ライセンス
+## License
 
-未定（プロジェクトの方針が決まり次第記載）。
+Undecided (to be filled in once the project's direction is set).

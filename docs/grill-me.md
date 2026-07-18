@@ -1,78 +1,81 @@
 # grill-me
 
-「作り始める前に、AI に**尋問**してもらう」ための Agent Skill。ざっくりしたアイデアを渡すと、エージェントが**執拗な面接官**となり、意図・制約・前提・却下した代替案が出そろうまで質問を浴びせてきます。
+An Agent Skill for having the AI **interrogate** you before you start building. Hand it a rough idea and the agent becomes a **relentless interviewer**, firing questions until intent, constraints, assumptions, and rejected alternatives are all on the table.
 
-- 元ネタ（バズった originator, Matt Pocock）: https://www.aihero.dev/skills-grill-me
-- 実装（Claude Code / Cursor / Codex 等に対応）: https://github.com/satya-janghu/agent-skills/tree/main/skills/grill-me
+- Origin (the originator that went viral, Matt Pocock): https://www.aihero.dev/skills-grill-me
+- Implementation (supports Claude Code / Cursor / Codex, etc.): https://github.com/satya-janghu/agent-skills/tree/main/skills/grill-me
 
-## 解決する問題
+> ⚠️ **Cortex Code (CoCo) is not an official target.** However, CoCo reads the `.claude/skills/` convention, so placing it at the Claude Code path in the table below may let CoCo pick it up (verify). If it isn't recognized, **run the interrogation manually** using the lenses under "How it works" below, and write up the conclusion yourself into `.grill/<slug>.md`.
 
-> AI コーディングで最も高くつく失敗は「バグ」ではない。**間違ったものを、うまく作ってしまう**ことだ。
+## The problem it solves
 
-2文で機能を説明 → エージェントが頷いて300行書く → diff を見て初めて「思ってたのと違う」と気づく。grill-me はこの「早すぎる着手」を潰します。多くのアシスタントは質問が少なすぎ、すぐ「もう始められます」と言いがち。grill-me はその逆を強制します。
+> The most expensive failure in AI coding isn't a "bug." It's **building the wrong thing, and building it well.**
 
-## インストール
+Explain a feature in two sentences → the agent nods and writes 300 lines → you see the diff and only *then* realize "that's not what I meant." grill-me kills this "starting too early." Many assistants ask too few questions and are quick to say "I'm ready to start." grill-me forces the opposite.
+
+## Install
 
 ```bash
-# satya-janghu 版（open agent-skills 形式・多エージェント対応）
+# satya-janghu edition (open agent-skills format, multi-agent)
 npx skills@latest add satya-janghu/agent-skills/skills/grill-me
 
-# Matt Pocock 版（グローバル導入）
+# Matt Pocock edition (global install)
 npx skills add mattpocock/skills --skill=grill-me -y -g
 ```
 
-手動配置する場合の置き場所:
+Where to place it if you're doing it manually:
 
-| 対象 | パス |
+| Target | Path |
 | --- | --- |
-| Claude Code（プロジェクト） | `<repo>/.claude/skills/grill-me/SKILL.md` |
-| Claude Code（グローバル） | `~/.claude/skills/grill-me/SKILL.md` |
+| Cortex Code (project) | `<repo>/.cortex/skills/grill-me/SKILL.md` (`.claude/skills/…` also works) |
+| Cortex Code (global) | `~/.snowflake/cortex/skills/grill-me/SKILL.md` |
+| Claude Code (project) | `<repo>/.claude/skills/grill-me/SKILL.md` |
 | Cursor | `<repo>/.cursor/skills/grill-me/SKILL.md` |
 
-## 使い方
+## Usage
 
-Claude Code のセッション内で、対象を添えて呼び出します。
+Inside a Cortex Code (CoCo) session, invoke it with the target attached.
 
 ```
-/grill-me 名寄せの一致判定ルールを設計したい
+/grill-me I want to design the match-decision rules for record linkage
 ```
 
-自然文でも起動します：「grill me on …」「interview me about …」「pressure-test this …」。
+Natural language triggers it too: "grill me on …", "interview me about …", "pressure-test this …".
 
-## 進め方の特徴
+## How it works
 
-- **一問一答＋推奨回答つき** — 白紙で聞かず、たたき台の推奨案を添えて反応を引き出す。
-- **深掘り優先（depth-first）** — 一つの論点を掘り切ってから横に移る。
-- **曖昧さ・矛盾にはツッコむ** — 「OK」で流させない。半端な答えには strawman を提示して詰める。
-- **既にコードにある答えは自分で調べる** — 分かることは聞かず、コードを読んで補完。
-- **隠れた分析レンズ** — 第一原理・pre-mortem・steelman・five-whys などの観点で角度を変える。
-- **終了条件** — 「次の具体的アクションが取れる状態」になったら終わる。
+- **One question at a time, with a recommended answer** — doesn't ask on a blank slate; attaches a straw-man proposal to draw out a reaction.
+- **Depth-first** — digs one point to the bottom before moving sideways.
+- **Pushes on ambiguity and contradictions** — won't let you slide with "OK." For half-answers it presents a strawman and presses.
+- **Looks up answers already in the code** — doesn't ask what it can find; reads the code to fill in.
+- **Hidden analytical lenses** — changes angle via first principles, pre-mortem, steelman, five-whys, etc.
+- **Termination condition** — stops once you're "in a state to take the next concrete action."
 
-## 出力
+## Output
 
-satya-janghu 版はセッションの結論を **`<cwd>/.grill/<slug>.md`** に記録します。含まれる項目:
+The satya-janghu edition records the session's conclusion to **`<cwd>/.grill/<slug>.md`**. It includes:
 
-- Intent（意図）
-- Constraints（制約）
-- Key Decisions（決定事項）
-- Surfaced Assumptions（炙り出した前提）
-- Open Questions（未決）
-- Out-of-Scope（対象外）
+- Intent
+- Constraints
+- Key Decisions
+- Surfaced Assumptions
+- Open Questions
+- Out-of-Scope
 
-この `.grill/<slug>.md` が、次段 [cc-sdd](cc-sdd.md) の `/kiro-spec-requirements` へ渡す**上質な入力**になります。
+This `.grill/<slug>.md` becomes a **high-quality input** for the next stage, [cc-sdd](cc-sdd.md)'s `/kiro-spec-requirements`.
 
-## 使うときの心得
+## Things to keep in mind
 
-- **設計を丸投げしない。** grill-me は考えを引き出す道具であって、代わりに考えてくれる魔法ではない。
-- 質問に「OK」で即答せず、**自分の頭で判断してから**答える。議論をどこへ進めるかはヒトが主導する。
-- 派生スキル `/grill-with-docs` は、既存コードベースに実装計画を合わせ込む用途に向く（コード寄りの場面で推奨）。
+- **Don't offload the design.** grill-me is a tool for drawing out your thinking, not magic that thinks for you.
+- Don't answer its questions with an instant "OK" — **think it through yourself** first. A human drives where the discussion goes.
+- The spin-off skill `/grill-with-docs` is suited to fitting an implementation plan onto an existing codebase (recommended for code-heavy situations).
 
-## nayose での使いどころ
+## Where it fits in nayose
 
-名寄せは「どこまでを同一人物とみなすか」の判断基準がすべて。実装前に `/grill-me` で
+Record linkage is all about the criteria for "how far do we treat records as the same person." Before implementing, use `/grill-me` to surface points like:
 
-- 一致 / 不一致 / 保留の境界
-- 表記ゆれ（全角半角・旧字体・略称）の扱い
-- 誤統合と取りこぼしのどちらを許容するか
+- the boundaries for match / no-match / hold
+- how to handle notation variants (full-/half-width, old kanji forms, abbreviations)
+- whether to tolerate false merges or missed matches
 
-といった論点を炙り出しておくと、後段の仕様と実装が一気に安定します。次段への繋ぎは [workflow.md](workflow.md) を参照。
+Nailing these down first makes the downstream spec and implementation far more stable. For the hand-off to the next stage, see [workflow.md](workflow.md).
