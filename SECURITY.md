@@ -18,8 +18,8 @@ VendorGuard は請求書・ベンダーマスタという**金銭に直結する
 
 - **gitleaks**: シークレット混入検査（作業ツリー + git 履歴）。[`.github/workflows/security.yml`](.github/workflows/security.yml)
 - **pip-audit**: 依存パッケージの既知脆弱性検査。同上
-- **CodeQL**: 静的解析。GitHub の **Code scanning default setup**（リポジトリ設定側で管理。
-  ワークフローは持たない → [ADR-0002](docs/adr/0002-codeql-default-setup.md)）
+- **CodeQL**: 静的解析（advanced setup）。**`python` に加え `actions`（ワークフロー自身）も解析対象**。
+  [`.github/workflows/codeql.yml`](.github/workflows/codeql.yml) → [ADR-0003](docs/adr/0003-codeql-advanced-hardened.md)
 - **Dependabot**: 依存と GitHub Actions の週次更新。[`.github/dependabot.yml`](.github/dependabot.yml)
 - GitHub Actions は**すべて SHA でピン留め**（タグ差し替え攻撃の回避）、`permissions` は最小権限。
 

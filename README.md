@@ -87,7 +87,7 @@ just --list
 | Broken relative links in docs | shell | [ci.yml](.github/workflows/ci.yml) |
 | Secret scanning (tree + git history) | gitleaks | [security.yml](.github/workflows/security.yml) |
 | Dependency vulnerabilities | pip-audit | [security.yml](.github/workflows/security.yml) |
-| Static analysis | CodeQL | GitHub Code scanning default setup ([ADR-0002](docs/adr/0002-codeql-default-setup.md)) |
+| Static analysis (python + workflows) | CodeQL | [codeql.yml](.github/workflows/codeql.yml) |
 | Dependency updates | Dependabot | [dependabot.yml](.github/dependabot.yml) |
 
 All GitHub Actions are SHA-pinned and run with least-privilege `permissions`.

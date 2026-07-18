@@ -1,9 +1,10 @@
 # ADR-0002: CodeQL を Default setup に寄せ、advanced ワークフローを廃止する
 
-- ステータス: Accepted
+- ステータス: **Superseded by [ADR-0003](0003-codeql-advanced-hardened.md)**（CodeQL は advanced setup を採用することになった。
+  ただし本 ADR の dependabot.yml / gitleaks / pip-audit に関する評価は引き続き有効）
 - 日付: 2026-07-18
 - 関連: [ADR-0001](0001-development-harness.md)（本 ADR は ADR-0001 の CodeQL に関する決定を置き換える）/
-  [SECURITY.md](../../SECURITY.md)
+  [ADR-0003](0003-codeql-advanced-hardened.md) / [SECURITY.md](../../SECURITY.md)
 
 ## コンテキスト
 
