@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: python (lint + typecheck + test)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990 # v8.3.2
+      - run: uv python install 3.11
+      - run: uv sync --all-extras --dev
+      - name: ruff (lint)
+        run: uv run ruff check .
+      - name: ruff (format check)
+        run: uv run ruff format --check .
+      - name: mypy (typecheck)
+        run: uv run mypy src
+      - name: pytest
+        run: uv run pytest
+
+  docs:
+    name: docs (link check)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Check relative links in Markdown resolve
+        run: |
+          set -euo pipefail
+          fail=0
+          while IFS= read -r -d '' md; do
+            dir=$(dirname "$md")
+            # 相対リンクのみ検査する（http/https・アンカー単体・mailto は対象外）
+            grep -oE '\]\([^)#][^)]*\)' "$md" 2>/dev/null \
+              | sed -E 's/^\]\(//; s/\)$//; s/#.*$//' \
+              | grep -vE '^(https?:|mailto:)' \
+              | while read -r link; do
+                  [ -z "$link" ] && continue
+                  if [ ! -e "$dir/$link" ]; then
+                    echo "BROKEN: $md -> $link"
+                    exit 1
+                  fi
+                done || fail=1
+          done < <(find . -name '*.md' -not -path './.git/*' -print0)
+          if [ "$fail" -ne 0 ]; then
+            echo "リンク切れが見つかりました。"
+            exit 1
+          fi
+          echo "すべての相対リンクが解決できました。"

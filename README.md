@@ -62,6 +62,37 @@ cortex
 
 For the flow after launch, see [docs/workflow.md](docs/workflow.md).
 
+## Development
+
+The implementation language is **Python (Snowpark)**, pinned to **3.11** — the upper bound of the
+range supported by both Snowpark pandas (3.10/3.11) and the Streamlit in Snowflake runtime.
+See [ADR-0001](docs/adr/0001-development-harness.md) for the reasoning.
+
+```bash
+# One-time setup: create .env from the template and install dependencies
+just setup
+
+# Run the same checks CI runs (lint → format → typecheck → test → secret scan)
+just verify
+
+# See every available task, grouped
+just --list
+```
+
+| Check | Tool | Where |
+| --- | --- | --- |
+| Lint / format | ruff | [ci.yml](.github/workflows/ci.yml) |
+| Type check | mypy | [ci.yml](.github/workflows/ci.yml) |
+| Tests | pytest | [ci.yml](.github/workflows/ci.yml) |
+| Broken relative links in docs | shell | [ci.yml](.github/workflows/ci.yml) |
+| Secret scanning (tree + git history) | gitleaks | [security.yml](.github/workflows/security.yml) |
+| Dependency vulnerabilities | pip-audit | [security.yml](.github/workflows/security.yml) |
+| Static analysis | CodeQL | [codeql.yml](.github/workflows/codeql.yml) |
+| Dependency updates | Dependabot | [dependabot.yml](.github/dependabot.yml) |
+
+All GitHub Actions are SHA-pinned and run with least-privilege `permissions`.
+Security policy and the application's safety design: [SECURITY.md](SECURITY.md).
+
 ## License
 
-Undecided (to be filled in once the project's direction is set).
+[MIT](LICENSE) © 2026 godhuu0505

@@ -1,0 +1,47 @@
+[project]
+name = "vendorguard"
+version = "0.1.0"
+description = "VendorGuard — multilingual vendor entity resolution + impersonation-invoice detection on Snowflake"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+# Python 3.11 を採用する理由:
+#   Snowpark 本体は 3.10〜3.13 に対応するが、Snowpark pandas は 3.10/3.11 のみ。
+#   Streamlit in Snowflake のランタイムも追随が遅いため、共通集合の上端 3.11 を選ぶ。
+#   day-1 検証（技術設計書 §9）で実環境のランタイム版を確認して確定する。
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "snowflake-snowpark-python>=1.20",
+    "pydantic>=2.7",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "ruff>=0.5",
+    "mypy>=1.10",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F=pycodestyle+pyflakes, I=import順, UP=新しい構文へ, B=bugbear(実バグ)
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+
+[build-system]
+# PEP 639 の license / license-files（SPDX 表記）は hatchling 1.27 以降で解釈される
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vendorguard"]

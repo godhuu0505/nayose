@@ -27,6 +27,7 @@ VendorGuard は、多言語ベンダー名寄せ + なりすまし請求検知�
 | [vendorguard-product-plan.md](vendorguard-product-plan.md) | **企画書。** 課題・市場・ペルソナ・競合・価値・ロードマップ・事業性 |
 | [vendorguard-design.md](vendorguard-design.md) | **技術設計書。** データモデル(DDL)・名寄せパイプライン・自律ループ・安全設計・セキュリティ・コスト |
 | [vendorguard-execution-plan.md](vendorguard-execution-plan.md) | **実行計画書。** 15日のマイルストーン・提出チェックリスト・リスク管理 |
+| [adr/](adr/) | **ADR（設計判断記録）。** なぜその選択をしたか、捨てた選択肢は何か |
 
 ```
 企画書(なぜ・何を) → 技術設計書(どう作る) → 実行計画書(いつ・どの順で)

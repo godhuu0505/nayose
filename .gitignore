@@ -1,0 +1,46 @@
+# ── Secrets / credentials ────────────────────────────────────────────
+# 提出規約: シークレットがリポジトリに含まれていると足切り。
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+# Snowflake キーペア認証の秘密鍵
+*.p8
+# Snowflake CLI / CoCo の接続情報
+connections.toml
+.snowflake/
+service-account*.json
+*-credentials.json
+
+# ── Python ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# ── データ成果物（合成データは生成器から再生成する） ──────────────────
+data/synth/out/
+data/**/*.parquet
+data/**/*.csv
+!data/**/*.example.csv
+*.db
+*.duckdb
+
+# 請求書PDF（合成でも実データ相当は置かない）
+data/invoices/*.pdf
+
+# ── OS / editor ──────────────────────────────────────────────────────
+.DS_Store
+.idea/
+.vscode/
+*.log

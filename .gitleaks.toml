@@ -1,0 +1,22 @@
+# gitleaks configuration for VendorGuard / nayose.
+# 既定ルールを継承しつつ、配布用プレースホルダだけを許可して scan を緑に保つ。
+# 提出チェックリスト（実行計画書 §7）の「シークレットがリポジトリに含まれていない」を
+# CI で機械的に担保するための設定。
+title = "VendorGuard gitleaks config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Distribution templates and docs placeholders (no real secrets)."
+# .env.example は全て空値/プレースホルダの配布テンプレートなのでファイル単位で許可する。
+# docs/ は設計文書。DDL 中の bank_account 等はカラム名であって値ではないが、
+# サンプル値が誤検知されうるため、ドキュメントはパスで許可せず値ベースで絞る方針。
+paths = [
+  '''\.env\.example''',
+]
+regexes = [
+  # 技術設計書のプロンプト例・DDL に現れる説明用のダミー文字列
+  '''your-account-identifier''',
+  '''your-user''',
+]
