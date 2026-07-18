@@ -36,6 +36,14 @@ Idea / rough request
 - [docs/cortex-code.md](docs/cortex-code.md) — Cortex Code (CoCo): the AI coding agent
 - [AGENTS.md](AGENTS.md) — project memory for Cortex Code (the first thing the agent reads)
 
+### Product docs — VendorGuard (Japanese)
+
+The product being built here: multilingual vendor entity resolution + impersonation-invoice detection, as a Snowflake Native App. Submission for the Snowflake CoCo CLI Hackathon 2026.
+
+- [docs/vendorguard-product-plan.md](docs/vendorguard-product-plan.md) — 企画書 (problem, market, personas, competition, roadmap)
+- [docs/vendorguard-design.md](docs/vendorguard-design.md) — 技術設計書 (data model, pipeline, autonomous loop, safety design)
+- [docs/vendorguard-execution-plan.md](docs/vendorguard-execution-plan.md) — 実行計画書 (15-day milestones, submission checklist)
+
 ## Quick start
 
 ```bash
