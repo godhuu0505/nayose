@@ -11,14 +11,14 @@ license-files = ["LICENSE"]
 #   day-1 検証（技術設計書 §9）で実環境のランタイム版を確認して確定する。
 requires-python = ">=3.11,<3.12"
 dependencies = [
-    "snowflake-snowpark-python>=1.53.1",
+    "snowflake-snowpark-python>=1.54.0",
     "pydantic>=2.13.4",
 ]
 
 [dependency-groups]
 dev = [
     "pytest>=9.1.1",
-    "ruff>=0.15.22",
+    "ruff>=0.16.1",
     "mypy>=2.3.0",
 ]
 
